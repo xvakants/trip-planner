@@ -1,0 +1,129 @@
+/* Styled after road and rail signs: a navy board, a yellow action color,
+   and one colored line per day with a stop for each activity. */
+:root {
+  --navy: #12284b;
+  --yellow: #ffc72c;
+  --page: #e9eef4;
+  --panel: #ffffff;
+  --muted: #51617a;
+  --rule: #c8d2df;
+  --red: #b3261e;
+  color: var(--navy);
+  background: var(--page);
+  font: 400 1rem/1.5 'Overpass Variable', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #1b74d1; outline-offset: 2px; }
+.wrap { width: min(100% - 2rem, 54rem); margin-inline: auto; }
+
+/* Header */
+.masthead { background: var(--navy); color: #fff; padding-block: 1rem 1.75rem; }
+.masthead :focus-visible { outline-color: var(--yellow); }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.toolbar select {
+  min-width: 0; max-width: 16rem; min-height: 2.75rem; padding: .4rem .6rem;
+  background: var(--navy); color: #fff; border: 1px solid #7f93b3; border-radius: 4px;
+}
+.app-name { font-weight: 600; }
+.trip-title { margin-top: 1.75rem; }
+.trip-title h1 {
+  font-size: clamp(2.75rem, 11vw, 5rem); font-weight: 800; line-height: 1;
+  letter-spacing: -.025em; overflow-wrap: anywhere;
+}
+.trip-title p { margin-top: .5rem; font-size: 1.125rem; }
+.trip-actions { display: flex; gap: 1.5rem; margin-top: .5rem; }
+
+/* Buttons */
+.button {
+  min-height: 2.75rem; padding: .5rem 1.1rem; font-weight: 700; white-space: nowrap;
+  background: #fff; border: 1px solid var(--rule); border-radius: 4px;
+}
+.button.primary { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+.button.danger { background: var(--red); border-color: var(--red); color: #fff; }
+.link {
+  min-height: 2.75rem; padding: 0; background: none; border: 0;
+  text-decoration: underline; text-underline-offset: .25em;
+}
+
+/* Days */
+main { padding-block: 2rem 4rem; }
+.day { display: grid; grid-template-columns: 12rem 1fr; margin-bottom: 1.5rem; }
+.day-sign {
+  align-self: start; position: sticky; top: 1rem; padding: .9rem 1rem .75rem;
+  background: var(--day); color: #fff; border-radius: 4px 0 0 4px; line-height: 1.25;
+}
+.day-number { display: block; font-size: 1.6rem; font-weight: 800; }
+.day-date { display: block; font-size: .95rem; font-weight: 500; }
+.day-plan {
+  min-width: 0; min-height: 5rem; padding: .5rem .75rem .5rem 1.25rem;
+  background: var(--panel); border-left: 6px solid var(--day); border-radius: 0 4px 4px 0;
+}
+.unscheduled { --day: #51617a; }
+.stops { list-style: none; }
+.empty-day { padding-top: .6rem; color: var(--muted); }
+.add {
+  min-height: 2.75rem; padding: 0; background: none; border: 0; color: var(--day);
+  font-weight: 700; text-decoration: underline; text-underline-offset: .25em;
+}
+
+/* Activities */
+.stop {
+  position: relative; display: grid; grid-template-columns: 5.25rem 1fr 2.75rem;
+  align-items: start; border-bottom: 1px solid var(--rule); background: var(--panel);
+}
+/* The dot that sits on the day's line. */
+.stops .stop::before {
+  content: ''; position: absolute; left: calc(-1.25rem - 11px); top: 1rem;
+  width: 16px; height: 16px; background: #fff; border: 4px solid var(--day); border-radius: 50%;
+}
+.stop-time { padding-top: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stop-body {
+  min-width: 0; padding: .75rem .5rem .75rem 0; background: none; border: 0;
+  text-align: left; overflow-wrap: anywhere;
+}
+.stop-body span { display: block; }
+.stop-title { font-weight: 700; }
+.stop-body:hover .stop-title { text-decoration: underline; text-underline-offset: .2em; }
+.stop-place, .stop-note { color: var(--muted); }
+.stop-note { white-space: pre-line; font-size: .95rem; }
+.handle {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: .2rem;
+  background: none; border: 0; color: var(--muted); cursor: grab; touch-action: none;
+}
+.is-dragging { opacity: .3; }
+.overlay { border: 2px solid var(--navy); border-radius: 4px; padding-left: .75rem; cursor: grabbing; }
+
+.no-trips { padding-block: 3rem; }
+.no-trips h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.1; }
+.no-trips p { margin-top: .5rem; }
+
+/* Dialogs */
+dialog {
+  width: min(100% - 2rem, 30rem); max-height: calc(100dvh - 2rem); padding: 1.5rem;
+  color: var(--navy); border: 0; border-top: 8px solid var(--navy); border-radius: 4px;
+}
+dialog::backdrop { background: rgb(18 40 75 / .6); }
+dialog h2 { margin-bottom: 1rem; font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: .25rem; min-width: 0; font-weight: 600; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+dialog :is(input, select, textarea) {
+  width: 100%; min-width: 0; min-height: 2.75rem; padding: .5rem .65rem; font-weight: 400;
+  background: #fff; border: 1px solid #7a8aa1; border-radius: 4px;
+}
+textarea { resize: vertical; }
+.error { color: var(--red); font-weight: 600; }
+.dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .75rem; margin-top: .5rem; }
+.dialog-actions .delete { margin-right: auto; color: var(--red); }
+
+@media (max-width: 40rem) {
+  .day { grid-template-columns: 1fr; }
+  .day-sign { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; position: static; padding: .6rem 1rem .45rem; border-radius: 4px 4px 0 0; }
+  .day-number { font-size: 1.3rem; }
+  .day-plan { border-radius: 0 0 4px 4px; padding-right: .25rem; }
+  .stop { grid-template-columns: 4.75rem 1fr 2.75rem; }
+}
